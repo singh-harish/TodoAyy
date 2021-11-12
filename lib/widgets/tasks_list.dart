@@ -1,9 +1,6 @@
 // ignore_for_file: use_key_in_widget_constructors
 
-import 'dart:async';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:todoayy/models/tasks_data.dart';
 import 'package:todoayy/screens/tasks_tile.dart';
 import 'package:provider/provider.dart';
@@ -16,13 +13,15 @@ class TasksList extends StatelessWidget {
         return ListView.builder(
           itemCount: taskData.taskCount,
           itemBuilder: (context, index) {
+            final task = taskData.tasks[index];
             return TasksTile(
-              taskTile: taskData.tasks[index].name,
-              isCheaked: taskData.tasks[index].isDone,
+              taskTile: task.name,
+              isCheaked: task.isDone,
               cheakboxCallback: (cheakboxState) {
-                // setState(() {
-                //   widget.tasks[index].toggleDone();
-                // });
+                taskData.updateTask(task);
+              },
+              longPressCallback: () {
+                taskData.deleteTask(task);
               },
             );
           },

@@ -6,12 +6,18 @@ class TasksTile extends StatelessWidget {
   bool isCheaked;
   final String taskTile;
   final void Function(bool?)? cheakboxCallback;
+  final void Function()? longPressCallback;
 
-  TasksTile({required this.isCheaked,required this.taskTile, required this.cheakboxCallback});
+  TasksTile(
+      {required this.isCheaked,
+      required this.taskTile,
+      required this.cheakboxCallback,
+      required this.longPressCallback});
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
+      onLongPress: longPressCallback,
       title: Text(
         taskTile,
         style: TextStyle(
@@ -19,14 +25,10 @@ class TasksTile extends StatelessWidget {
         ),
       ),
       trailing: Checkbox(
-      activeColor: Colors.lightBlueAccent,
-      value: isCheaked,
-      onChanged: cheakboxCallback,
+        activeColor: Colors.lightBlueAccent,
+        value: isCheaked,
+        onChanged: cheakboxCallback,
       ),
-      
     );
   }
 }
-
-
-

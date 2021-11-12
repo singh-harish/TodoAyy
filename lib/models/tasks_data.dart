@@ -1,16 +1,9 @@
 import 'dart:collection';
-
 import 'package:flutter/foundation.dart';
 import 'tasks.dart';
 
 class TasksData extends ChangeNotifier {
-  
-  final List<Task> _tasks = [
-    Task(name: 'Buy Eggs'),
-    Task(name: 'Buy Bread'),
-    Task(name: 'Buy Mayo'),
-    Task(name: 'Buy Butter'),
-  ];
+  final List<Task> _tasks = [];
 
   UnmodifiableListView<Task> get tasks {
     return UnmodifiableListView(_tasks);
@@ -20,10 +13,19 @@ class TasksData extends ChangeNotifier {
     return _tasks.length;
   }
 
-  void addData(String newTaskTitle){
-    final task= Task(name: newTaskTitle);
+  void addData(String newTaskTitle) {
+    final task = Task(name: newTaskTitle);
     _tasks.add(task);
     notifyListeners();
   }
 
+  void updateTask(Task task) {
+    task.toggleDone();
+    notifyListeners();
+  }
+
+  void deleteTask(Task task) {
+    _tasks.remove(task);
+    notifyListeners();
+  }
 }

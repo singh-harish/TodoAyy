@@ -1,16 +1,14 @@
-// ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
+// ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables, use_key_in_widget_constructors
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:todoayy/models/tasks.dart';
 import 'package:todoayy/models/tasks_data.dart';
 
 class AddTaskScreen extends StatelessWidget {
-
   @override
   Widget build(BuildContext context) {
-    String newTaskTitle='';
-    
+    String newTaskTitle = '';
+
     return Container(
       color: Color(0xff757575),
       child: Container(
@@ -38,13 +36,14 @@ class AddTaskScreen extends StatelessWidget {
               autofocus: true,
               textAlign: TextAlign.center,
               onChanged: (newText) {
-                newTaskTitle= newText;
+                newTaskTitle = newText;
               },
             ),
             ElevatedButton(
               onPressed: () {
-                 Provider.of<TasksData>(context, listen: false).addData(newTaskTitle);
-                 Navigator.pop(context);
+                Provider.of<TasksData>(context, listen: false)
+                    .addData(newTaskTitle);
+                Navigator.pop(context);
               },
               style: ElevatedButton.styleFrom(
                 primary: Colors.lightBlueAccent,
