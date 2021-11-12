@@ -2,7 +2,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:todoayy/models/tasks.dart';
 import 'package:todoayy/models/tasks_data.dart';
 import 'package:todoayy/widgets/tasks_list.dart';
 import 'add_task_screen.dart';
@@ -23,12 +22,7 @@ class TasksScreen extends StatelessWidget {
             builder: (context) => SingleChildScrollView(
               child: Container(
                 padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
-                child: AddTaskScreen(addTaskCallBack: (newTaskTitle){
-                  // setState(() {
-                  //   tasks.add(Task(name: newTaskTitle));  
-                  // });
-                  Navigator.pop(context);
-                })
+                child: AddTaskScreen(),
               ),
             ),
           );
